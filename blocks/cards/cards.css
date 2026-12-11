@@ -4,16 +4,19 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  gap: 24px;
+  gap: var(--spacing-5);
 }
 
 .cards > ul > li {
-  border: 1px solid #dadada;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
   background-color: var(--background-color);
+  box-shadow: var(--card-shadow);
 }
 
 .cards .cards-card-body {
-  margin: 16px;
+  margin: var(--spacing-4);
 }
 
 .cards .cards-card-image {
@@ -24,4 +27,13 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+.cards .cards-card-body h3 {
+  margin-bottom: var(--spacing-2);
+  font-size: var(--heading-font-size-m);
+}
+
+.cards .cards-card-body p {
+  color: var(--secondary-text-color);
 }

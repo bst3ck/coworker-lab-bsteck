@@ -1,0 +1,31 @@
+.product-comparison {
+  display: grid;
+  gap: var(--spacing-5);
+}
+
+.product-comparison-item {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  padding: var(--spacing-5);
+  background: var(--color-white);
+  box-shadow: var(--card-shadow);
+}
+
+.product-comparison-item h3 {
+  margin-bottom: var(--spacing-3);
+  font-size: var(--heading-font-size-m);
+}
+
+.product-comparison-item ul {
+  padding-left: 20px;
+}
+
+.product-comparison-item li {
+  margin-bottom: var(--spacing-2);
+}
+
+@media (width >= 900px) {
+  .product-comparison {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

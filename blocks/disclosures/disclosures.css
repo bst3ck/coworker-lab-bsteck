@@ -1,0 +1,23 @@
+.disclosures {
+  border-top: 1px solid var(--border-color);
+  padding-top: var(--spacing-4);
+  color: var(--secondary-text-color);
+  font-size: var(--body-font-size-xs);
+  line-height: 18px;
+}
+
+.disclosures .disclosure-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-2);
+}
+
+.disclosures .disclosure-item > div:first-child {
+  font-weight: 700;
+}
+
+.disclosures p {
+  max-width: 75ch;
+  margin: 0;
+}

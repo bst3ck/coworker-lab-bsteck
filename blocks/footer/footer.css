@@ -1,5 +1,6 @@
 footer {
-  background-color: var(--light-color);
+  background-color: var(--color-midnight);
+  color: var(--color-white);
   font-size: var(--body-font-size-xs);
 }
 
@@ -11,6 +12,33 @@ footer .footer > div {
 
 footer .footer p {
   margin: 0;
+}
+
+.footer-logo {
+  display: inline-block;
+  margin-bottom: var(--spacing-5);
+}
+
+.footer-logo img {
+  display: block;
+  width: 160px;
+  height: auto;
+}
+
+footer .footer a:any-link {
+  color: var(--color-white);
+}
+
+footer .footer a:hover {
+  color: var(--color-mint);
+}
+
+.footer-demo-notice {
+  max-width: 75ch;
+  margin-top: var(--spacing-5) !important;
+  color: var(--color-fog);
+  font-size: var(--body-font-size-xs);
+  line-height: 18px;
 }
 
 @media (width >= 900px) {

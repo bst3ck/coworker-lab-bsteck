@@ -1,0 +1,45 @@
+.how-it-works {
+  display: grid;
+  gap: var(--spacing-5);
+}
+
+.how-it-works-step {
+  position: relative;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  padding: var(--spacing-5);
+  background: var(--color-white);
+  box-shadow: var(--card-shadow);
+}
+
+.how-it-works-step::before {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: var(--spacing-4);
+  border-radius: 50%;
+  background: var(--color-meridian-blue);
+  color: var(--color-white);
+  font-family: var(--heading-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: 700;
+  content: attr(aria-label);
+}
+
+.how-it-works-title {
+  margin-bottom: var(--spacing-2);
+  font-size: var(--heading-font-size-m);
+}
+
+.how-it-works-step p {
+  margin-bottom: 0;
+  color: var(--secondary-text-color);
+}
+
+@media (width >= 900px) {
+  .how-it-works {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

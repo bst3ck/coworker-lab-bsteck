@@ -1,0 +1,19 @@
+.recommendation {
+  border: 1px dashed var(--color-equity);
+  border-radius: var(--radius-card);
+  padding: var(--spacing-5);
+  background: var(--color-cloud);
+}
+
+.recommendation-row:first-child {
+  color: var(--color-equity);
+  font-family: var(--heading-font-family);
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.recommendation-row p {
+  margin-bottom: var(--spacing-2);
+}

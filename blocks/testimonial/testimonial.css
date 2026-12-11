@@ -1,0 +1,22 @@
+.testimonial {
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--color-mint);
+  border-radius: var(--radius-card);
+  padding: var(--spacing-5);
+  background: var(--color-white);
+  box-shadow: var(--card-shadow);
+}
+
+.testimonial-row:first-child {
+  font-size: var(--body-font-size-xl);
+  line-height: 28px;
+}
+
+.testimonial-row:last-child {
+  color: var(--secondary-text-color);
+  font-size: var(--body-font-size-s);
+}
+
+.testimonial-row p {
+  margin-bottom: var(--spacing-2);
+}

@@ -214,4 +214,6 @@ async function loadPage() {
   loadDelayed();
 }
 
+console.log("Hello from scripts.js");
+
 loadPage();

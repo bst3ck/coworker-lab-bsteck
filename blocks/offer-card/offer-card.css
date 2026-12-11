@@ -1,0 +1,67 @@
+.offer-card {
+  --offer-accent: var(--color-spark);
+
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--offer-accent);
+  border-radius: var(--radius-card);
+  padding: var(--spacing-5);
+  background: var(--color-white);
+  box-shadow: var(--card-shadow);
+}
+
+.offer-card.equity {
+  --offer-accent: var(--color-equity);
+}
+
+.offer-card-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.offer-card-label {
+  margin-bottom: var(--spacing-3);
+  color: var(--offer-accent);
+  font-family: var(--heading-font-family);
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.offer-card-title {
+  margin-bottom: var(--spacing-4);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-m);
+  font-weight: 500;
+  line-height: 26px;
+}
+
+.offer-card-rate {
+  margin-bottom: var(--spacing-3);
+  color: var(--offer-accent);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-l);
+  font-weight: 700;
+  line-height: 32px;
+  font-variant-numeric: tabular-nums;
+}
+
+.offer-card-description {
+  margin-bottom: var(--spacing-5);
+  color: var(--secondary-text-color);
+}
+
+.offer-card-action {
+  margin-top: auto;
+}
+
+.offer-card-action .button {
+  border-color: var(--offer-accent);
+  background: var(--offer-accent);
+}
+
+.offer-card-action .button:hover,
+.offer-card-action .button:focus-visible {
+  filter: brightness(0.9);
+}

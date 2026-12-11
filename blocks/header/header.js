@@ -87,6 +87,21 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
 }
 
 /**
+ * Adds the required fictional-bank notice when an authored banner is absent.
+ * @param {HTMLElement} block The header block
+ */
+function addDemoNotice(block) {
+  if (document.querySelector('.disclaimer-banner')) return;
+
+  const notice = document.createElement('div');
+  notice.className = 'disclaimer-banner';
+  notice.setAttribute('role', 'note');
+  notice.setAttribute('aria-label', 'Fictional bank notice');
+  notice.innerHTML = '<div class="disclaimer-banner-content"><p><strong>Demo only:</strong> Meridian Trust Bank is a fictional institution. Products, rates, and testimonials are examples and are not available. No support or service is provided.</p></div>';
+  block.prepend(notice);
+}
+
+/**
  * loads and decorates the header, mainly the nav
  * @param {Element} block The header block element
  */
@@ -109,6 +124,11 @@ export default async function decorate(block) {
   });
 
   const navBrand = nav.querySelector('.nav-brand');
+  const brandImage = navBrand?.querySelector('img');
+  if (brandImage) {
+    brandImage.src = `${window.hlx.codeBasePath}/icons/Meridian_Logo_Primary.svg`;
+    brandImage.alt = 'Meridian Trust Bank';
+  }
   const brandLink = navBrand.querySelector('.button');
   if (brandLink) {
     brandLink.className = '';
@@ -157,4 +177,5 @@ export default async function decorate(block) {
   navWrapper.className = 'nav-wrapper';
   navWrapper.append(nav);
   block.append(navWrapper);
+  addDemoNotice(block);
 }

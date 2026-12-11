@@ -1,6 +1,7 @@
 .columns > div {
   display: flex;
   flex-direction: column;
+  gap: var(--spacing-5);
 }
 
 .columns img {
@@ -17,13 +18,14 @@
 
 .columns > div > .columns-img-col img {
   display: block;
+  border-radius: var(--radius-card);
 }
 
 @media (width >= 900px) {
   .columns > div {
     align-items: center;
     flex-direction: unset;
-    gap: 24px;
+    gap: var(--spacing-6);
   }
 
   .columns > div > div {

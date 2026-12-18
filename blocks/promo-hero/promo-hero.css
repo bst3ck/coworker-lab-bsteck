@@ -1,0 +1,145 @@
+.promo-hero {
+  position: relative;
+  min-height: 560px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--color-midnight);
+}
+
+.promo-hero::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgb(8 34 57 / 90%) 0%,
+    rgb(8 34 57 / 85%) 32%,
+    rgb(8 34 57 / 30%) 66%,
+    transparent 100%
+  );
+  content: '';
+}
+
+.promo-hero-media {
+  position: absolute;
+  inset: 0;
+}
+
+.promo-hero-media picture,
+.promo-hero-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.promo-hero-media img {
+  object-fit: cover;
+  object-position: right center;
+}
+
+.promo-hero-content {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 620px;
+  min-height: 560px;
+  padding: 64px;
+}
+
+.promo-hero-eyebrow {
+  margin: 0 0 12px;
+  color: #ffd27a;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.promo-hero h1 {
+  margin: 0 0 20px;
+  color: var(--color-white);
+  font-family: var(--heading-font-family);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.12;
+}
+
+.promo-hero-subtext {
+  margin: 0 0 28px;
+  color: #eaf1f7;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+.promo-hero .button-container {
+  margin: 0 0 24px;
+}
+
+.promo-hero .button {
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  padding: 14px 30px;
+  background: var(--color-white);
+  color: #082239;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.promo-hero .button:hover {
+  background: #eaf1f7;
+  color: #082239;
+  text-decoration: none;
+}
+
+.promo-hero .button:focus-visible {
+  outline: 3px solid #ffd27a;
+  outline-offset: 3px;
+  background: #eaf1f7;
+  color: #082239;
+  text-decoration: none;
+}
+
+.promo-hero-disclaimer {
+  margin: 0;
+  color: #c7d3dd;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+@media (width < 600px) {
+  .promo-hero {
+    min-height: 520px;
+  }
+
+  .promo-hero::before {
+    background: linear-gradient(
+      0deg,
+      rgb(8 34 57 / 90%) 0%,
+      rgb(8 34 57 / 88%) 40%,
+      rgb(8 34 57 / 35%) 72%,
+      transparent 100%
+    );
+  }
+
+  .promo-hero-media img {
+    object-position: center;
+  }
+
+  .promo-hero-content {
+    justify-content: flex-end;
+    max-width: none;
+    min-height: 520px;
+    padding: 40px 24px 32px;
+  }
+
+  .promo-hero h1 {
+    font-size: clamp(1.875rem, 8vw, 2.25rem);
+  }
+
+  .promo-hero-subtext {
+    font-size: 1.0625rem;
+  }
+}

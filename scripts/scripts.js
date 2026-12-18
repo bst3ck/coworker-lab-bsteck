@@ -214,7 +214,7 @@ async function loadPage() {
   loadDelayed();
 }
 
-console.log("Hello from scripts.js");
-console.log("Code Sync Validation: 12/18 12:59 PM");
+console.log('Hello from scripts.js');
+console.log('Code Sync Validation: 12/18 12:59 PM');
 
 loadPage();

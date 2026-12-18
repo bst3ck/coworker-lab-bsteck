@@ -1,3 +1,5 @@
+import { enhanceCtaLink, parseYouTubeId } from '../../scripts/video-modal.js';
+
 function moveText(cell, className) {
   if (!cell?.textContent.trim()) return null;
 
@@ -21,10 +23,22 @@ function createCta(cell) {
   return container;
 }
 
+function isBooleanish(value) {
+  return ['true', 'false', 'yes', 'no', 'on', 'off', '1', '0']
+    .includes(String(value).trim().toLowerCase());
+}
+
 export default function decorate(block) {
   const rows = [...block.children];
   const cells = rows.map((row) => row.firstElementChild);
-  const [mediaCell, eyebrowCell, headingCell, subtextCell, ctaCell, disclosureCell] = cells;
+  const [mediaCell, eyebrowCell, headingCell, subtextCell, ctaCell] = cells;
+  const eggValue = cells[5]?.textContent.trim();
+  const videoValue = cells[6]?.textContent.trim();
+  const hasEggRows = rows.length >= 8
+    || (rows.length >= 7 && (isBooleanish(eggValue) || parseYouTubeId(videoValue)));
+  const disclosureCell = hasEggRows ? cells[7] : cells[5];
+  const easterEgg = hasEggRows ? eggValue : '';
+  const videoUrl = hasEggRows ? videoValue : '';
 
   const media = document.createElement('div');
   media.className = 'promo-hero-media';
@@ -43,6 +57,16 @@ export default function decorate(block) {
   [eyebrow, heading, subtext, cta, disclosure]
     .filter(Boolean)
     .forEach((element) => content.append(element));
+
+  const ctaAnchor = cta?.querySelector('a[href]');
+  if (ctaAnchor) {
+    enhanceCtaLink(ctaAnchor, {
+      easterEgg,
+      videoUrl,
+      continueHref: ctaAnchor.getAttribute('href'),
+      title: heading?.textContent.trim(),
+    });
+  }
 
   block.replaceChildren(media, content);
 }
